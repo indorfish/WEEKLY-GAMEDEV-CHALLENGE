@@ -6,7 +6,6 @@ var time: float#The time for the wait function (should be changed for the better
 @onready var animator = $AnimationPlayer#The animator node
 @onready var down_wait_timer = $"down_wait timer"
 @onready var idle_wait_timer = $"idle_wait timer"
-
 @onready var debug_text = $label
 var timer_started = false
 # Called when the node enters the scene tree for the first time.
@@ -15,7 +14,14 @@ func _ready() -> void:
 
 func change_state(new_state):#For changing the mole's state
 	current_state = new_state
+
+func minus_lives():
+	Globals.lives -= 1
+
+func give_points():
+	Globals.points += 1
 	
+
 func wait(period, delta):#this is for creating timed delays(can be use once though
 	time += delta
 	#print(time)

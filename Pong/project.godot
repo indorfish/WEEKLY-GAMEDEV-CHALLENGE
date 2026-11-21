@@ -15,9 +15,13 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Weekly-gamedev-challenge"
-run/main_scene="uid://cf71mdxbesb0j"
+run/main_scene="uid://ctf2mstl3vjq6"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://pong/icon.svg"
+
+[autoload]
+
+Globals="*uid://d2stq61ohqi7"
 
 [display]
 

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cf71mdxbesb0j"]
+
+[ext_resource type="PackedScene" uid="uid://bjj5ykhw4guy7" path="res://Whack a Mole/scenes/mole/mole.tscn" id="1_0ks4v"]
+[ext_resource type="Script" uid="uid://cxm160k5cvfhl" path="res://Whack a Mole/scenes/main/ui.gd" id="1_dyc50"]
+[ext_resource type="Script" uid="uid://bdiv6ncohth8s" path="res://Whack a Mole/scenes/main/main.gd" id="1_y2jdc"]
+
+[node name="main" type="Node2D" unique_id=803617732]
+script = ExtResource("1_y2jdc")
+
+[node name="UI" type="MarginContainer" parent="." unique_id=267600505]
+offset_left = 95.0
+offset_top = 27.0
+offset_right = 437.0
+offset_bottom = 199.0
+size_flags_vertical = 0
+mouse_filter = 2
+script = ExtResource("1_dyc50")
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=2084256850]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="lives" type="Label" parent="UI" unique_id=128962996]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "99"
+
+[node name="points" type="Label" parent="UI" unique_id=868785319]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "999"
+
+[node name="mole" parent="." unique_id=1803196212 node_paths=PackedStringArray("global_var_node") instance=ExtResource("1_0ks4v")]
+z_as_relative = false
+position = Vector2(203, 127)
+global_var_node = NodePath("")
+
+[node name="mole2" parent="." unique_id=2076006098 node_paths=PackedStringArray("global_var_node") instance=ExtResource("1_0ks4v")]
+z_as_relative = false
+position = Vector2(326, 127)
+global_var_node = NodePath("")
+
+[node name="mole3" parent="." unique_id=782317022 node_paths=PackedStringArray("global_var_node") instance=ExtResource("1_0ks4v")]
+z_as_relative = false
+position = Vector2(203, 84)
+global_var_node = NodePath("")
+
+[node name="mole4" parent="." unique_id=129744471 node_paths=PackedStringArray("global_var_node") instance=ExtResource("1_0ks4v")]
+z_as_relative = false
+position = Vector2(326, 84)
+global_var_node = NodePath("")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1335857425]
+position = Vector2(266, 113)
+zoom = Vector2(1.5, 1.5)

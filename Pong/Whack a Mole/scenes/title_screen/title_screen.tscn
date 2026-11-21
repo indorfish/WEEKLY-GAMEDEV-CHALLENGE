@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ctf2mstl3vjq6"]
+
+[ext_resource type="Script" uid="uid://c4hdwr30flwp6" path="res://Whack a Mole/scenes/title_screen/title_screen.gd" id="1_0smb0"]
+
+[node name="title_screen" type="Control" unique_id=2058266268]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0smb0")
+
+[node name="color bg" type="MarginContainer" parent="." unique_id=483584306]
+layout_mode = 0
+offset_right = 512.0
+offset_bottom = 256.0
+
+[node name="ColorRect" type="ColorRect" parent="color bg" unique_id=1433860628]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1344688120]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -20.0
+offset_right = 256.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=980499968]
+layout_mode = 2
+
+[node name="Whack_a_mole_text" type="Label" parent="MarginContainer/VBoxContainer" unique_id=268243672]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "WHACK A MOLE"
+
+[node name="start" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1995825929]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.32, 0.32, 1)
+theme_override_colors/font_focus_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_colors/font_hover_color = Color(0.82, 0.82, 0.82, 1)
+text = "START"
+flat = true
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/start" to="." method="_on_start_pressed"]

@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bxm815iwlbwpp"]
+
+[ext_resource type="Script" uid="uid://c1vschl7i725m" path="res://Whack a Mole/scenes/game_over/game_over.gd" id="1_5vtjw"]
+[ext_resource type="Script" uid="uid://d2stq61ohqi7" path="res://Whack a Mole/scenes/main/globals_vars.gd" id="1_lvjjm"]
+
+[node name="game_over" type="Control" unique_id=338668806]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5vtjw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1566751260]
+position = Vector2(266, 113)
+zoom = Vector2(1.5, 1.5)
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1416982913]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 27.0
+offset_right = 437.0
+offset_bottom = 199.0
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer2" unique_id=2117410592]
+layout_mode = 2
+
+[node name="score" type="MarginContainer" parent="." unique_id=2047279345]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 27.0
+offset_right = 437.0
+offset_bottom = 71.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="score" unique_id=1600844944]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="score_text" type="Label" parent="score/VBoxContainer" unique_id=1240872498]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.92, 0.16560002, 0.16560002, 1)
+theme_override_font_sizes/font_size = 32
+text = "99"
+
+[node name="Heading and options" type="MarginContainer" parent="." unique_id=115199554]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 27.0
+offset_right = 437.0
+offset_bottom = 199.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Heading and options" unique_id=1756547768]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="game_over_text" type="Label" parent="Heading and options/VBoxContainer" unique_id=838359962]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "GAME OVER"
+
+[node name="retry" type="Button" parent="Heading and options/VBoxContainer" unique_id=1239732141]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.32, 0.32, 1)
+theme_override_colors/font_focus_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_colors/font_hover_color = Color(0.82, 0.82, 0.82, 1)
+text = "RETRY?"
+flat = true
+
+[node name="quit" type="Button" parent="Heading and options/VBoxContainer" unique_id=2041836290]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.32, 0.32, 1)
+theme_override_colors/font_focus_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_colors/font_hover_color = Color(0.82, 0.82, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+text = "QUIT"
+flat = true
+
+[node name="globals vars" type="Node" parent="." unique_id=726188630]
+script = ExtResource("1_lvjjm")
+
+[connection signal="pressed" from="Heading and options/VBoxContainer/retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="Heading and options/VBoxContainer/quit" to="." method="_on_quit_pressed"]
