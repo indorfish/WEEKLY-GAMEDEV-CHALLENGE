@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bu6qqruuht3rh"]
+
+[ext_resource type="Texture2D" uid="uid://dpn0rb1mblgn7" path="res://Rock Paper Scissors/sprites/vs_player_icon.png" id="1_1gfxl"]
+[ext_resource type="Texture2D" uid="uid://bwb3bc5t5vams" path="res://Rock Paper Scissors/sprites/vs_player_button.png" id="2_46tyi"]
+[ext_resource type="Texture2D" uid="uid://dxqp6hg2a5a25" path="res://Rock Paper Scissors/sprites/vs_pc_icon.png" id="2_j054c"]
+[ext_resource type="Texture2D" uid="uid://c4qxypbp38r58" path="res://Rock Paper Scissors/sprites/vs_player_icon_hover.png" id="3_d8ga3"]
+[ext_resource type="Texture2D" uid="uid://dnhdo48rhe5ac" path="res://Rock Paper Scissors/sprites/vs_pc_button.png" id="5_a777u"]
+[ext_resource type="Texture2D" uid="uid://ccnsa0md8px37" path="res://Rock Paper Scissors/sprites/vs_pc_button_hovered.png" id="6_exl63"]
+
+[node name="mode_select_screen" type="Control" unique_id=1046754137]
+layout_mode = 3
+anchor_right = 1.6370001
+anchor_bottom = 1.6680001
+offset_right = 29.711914
+offset_bottom = -0.016052246
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1174282485]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.39999998, 0.83000004, 1, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=206616037]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=324745129]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer" unique_id=1371834176]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=1757698689]
+layout_mode = 2
+texture = ExtResource("1_1gfxl")
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=1643502195]
+layout_mode = 2
+texture_normal = ExtResource("2_46tyi")
+texture_hover = ExtResource("3_d8ga3")
+
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=663517591]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/MarginContainer2" unique_id=458423026]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/MarginContainer2/VBoxContainer2" unique_id=153681090]
+layout_mode = 2
+texture = ExtResource("2_j054c")
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/MarginContainer2/VBoxContainer2" unique_id=477097523]
+layout_mode = 2
+texture_normal = ExtResource("5_a777u")
+texture_hover = ExtResource("6_exl63")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1121150519]
+position = Vector2(853, 427)
