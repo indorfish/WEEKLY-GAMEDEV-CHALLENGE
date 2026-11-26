@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://cyee1hfbd04tt" path="res://Rock Paper Scissors/scenes/main/main.gd" id="1_i0lhd"]
 [ext_resource type="Texture2D" uid="uid://b2njm1ybged3b" path="res://Rock Paper Scissors/sprites/fist.svg" id="1_x6010"]
 [ext_resource type="Script" uid="uid://de76j6tovgryg" path="res://Rock Paper Scissors/scenes/main/player_1.gd" id="2_s8q2y"]
+[ext_resource type="Texture2D" uid="uid://cuj7sxw6hmjhi" path="res://Rock Paper Scissors/sprites/stars_fx2.svg" id="3_obiwx"]
 [ext_resource type="Texture2D" uid="uid://6jw5cj2orpyi" path="res://Rock Paper Scissors/sprites/rock.svg" id="3_y170k"]
 [ext_resource type="Texture2D" uid="uid://cdesuylat6nf" path="res://Rock Paper Scissors/sprites/paper.svg" id="4_s8q2y"]
+[ext_resource type="Texture2D" uid="uid://tqadlpvq847a" path="res://Rock Paper Scissors/sprites/stars_fx.svg" id="5_iocf1"]
 [ext_resource type="Texture2D" uid="uid://d0l6prvjg54v0" path="res://Rock Paper Scissors/sprites/scissors.svg" id="5_qvdcv"]
 [ext_resource type="Script" uid="uid://clcw3ecnmv0r2" path="res://Rock Paper Scissors/scenes/main/player_2.gd" id="7_qvdcv"]
 
@@ -69,6 +71,115 @@ _data = {
 &"shake": SubResource("Animation_i0lhd")
 }
 
+[sub_resource type="Animation" id="Animation_iocf1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("player 1/StarsFx:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("player 2/StarsFx2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("player 1/StarsFx:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("player 2/StarsFx2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_obiwx"]
+resource_name = "poof"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("player 1/StarsFx:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("player 2/StarsFx2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("player 1/StarsFx:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("player 2/StarsFx2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iocf1"]
+_data = {
+&"RESET": SubResource("Animation_iocf1"),
+&"poof": SubResource("Animation_obiwx")
+}
+
 [node name="main" type="Node2D" unique_id=1123648047]
 script = ExtResource("1_i0lhd")
 
@@ -109,6 +220,11 @@ position = Vector2(322, 251)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_qvdcv")
 
+[node name="StarsFx" type="Sprite2D" parent="player 1" unique_id=557437763]
+visible = false
+position = Vector2(249, 283)
+texture = ExtResource("5_iocf1")
+
 [node name="player 2" type="Node2D" parent="." unique_id=1809983922]
 script = ExtResource("7_qvdcv")
 
@@ -134,7 +250,16 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_qvdcv")
 flip_h = true
 
+[node name="StarsFx2" type="Sprite2D" parent="player 2" unique_id=1062799827]
+visible = false
+position = Vector2(783, 261)
+texture = ExtResource("3_obiwx")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=563115359]
 libraries/ = SubResource("AnimationLibrary_jjthw")
 
-[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[node name="flash_fx" type="AnimationPlayer" parent="." unique_id=964507266]
+libraries/ = SubResource("AnimationLibrary_iocf1")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="player 1" method="_on_animation_player_animation_finished"]
+[connection signal="animation_finished" from="AnimationPlayer" to="player 2" method="_on_animation_player_animation_finished"]
