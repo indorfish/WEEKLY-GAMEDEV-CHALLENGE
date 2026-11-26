@@ -38,14 +38,17 @@ layout_mode = 2
 [node name="rock" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=456069176]
 layout_mode = 2
 texture = ExtResource("2_las3x")
+stretch_mode = 3
 
 [node name="paper" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=2080834576]
 layout_mode = 2
 texture = ExtResource("3_las3x")
+stretch_mode = 3
 
 [node name="scissors" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=903770486]
 layout_mode = 2
 texture = ExtResource("4_k7ojn")
+stretch_mode = 3
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1949940817]
 position = Vector2(853, 427)
