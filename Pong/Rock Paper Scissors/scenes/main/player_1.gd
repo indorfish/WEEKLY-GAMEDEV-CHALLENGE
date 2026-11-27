@@ -42,15 +42,15 @@ func _process(delta: float) -> void:
 		animator.play("shake")
 	if current_state == states.ROCK:
 		implements_visibility = [0,1,0,0]
-		if Input.is_anything_pressed():
+		if Input.is_action_just_pressed("next_round"):
 			change_state(states.DECIDING)
 	if current_state == states.PAPER:
 		implements_visibility = [0,0,1,0]
-		if Input.is_anything_pressed():
+		if Input.is_action_just_pressed("next_round"):
 			change_state(states.DECIDING)
 	if current_state == states.SCISSORS:
 		implements_visibility = [0,0,0,1]
-		if Input.is_anything_pressed():
+		if Input.is_action_just_pressed("next_round"):
 			change_state(states.DECIDING)
 		
 	

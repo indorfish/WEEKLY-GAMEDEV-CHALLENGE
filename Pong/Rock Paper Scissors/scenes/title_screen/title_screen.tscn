@@ -1,9 +1,51 @@
 [gd_scene format=3 uid="uid://cw64qrl23hc20"]
 
+[ext_resource type="Script" uid="uid://b5yoiotlx8pc7" path="res://Rock Paper Scissors/scenes/title_screen/title_screen.gd" id="1_6ni8x"]
 [ext_resource type="Texture2D" uid="uid://bcogr3s4yo7jl" path="res://Rock Paper Scissors/sprites/polka dot_blue_bg.png" id="1_uyh82"]
+[ext_resource type="Shader" uid="uid://c0b81luiqh0er" path="res://Rock Paper Scissors/scenes/title_screen/title_screen.gdshader" id="2_isa5y"]
 [ext_resource type="Texture2D" uid="uid://dfqrqkv1dwi65" path="res://Rock Paper Scissors/sprites/rock_title.png" id="2_las3x"]
 [ext_resource type="Texture2D" uid="uid://ikkjrvb4wfjk" path="res://Rock Paper Scissors/sprites/paper_title.png" id="3_las3x"]
 [ext_resource type="Texture2D" uid="uid://br53tnie6i7ki" path="res://Rock Paper Scissors/sprites/scissors_title.png" id="4_k7ojn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ig66p"]
+shader = ExtResource("2_isa5y")
+
+[sub_resource type="Animation" id="Animation_6ni8x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/VBoxContainer/MarginContainer/press any key:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_isa5y"]
+resource_name = "flicker"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/VBoxContainer/MarginContainer/press any key:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ig66p"]
+_data = {
+&"RESET": SubResource("Animation_6ni8x"),
+&"flicker": SubResource("Animation_isa5y")
+}
 
 [node name="title screen" type="Control" unique_id=247282154]
 layout_mode = 3
@@ -14,8 +56,10 @@ offset_right = 683.0
 offset_bottom = 342.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_6ni8x")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2137744299]
+material = SubResource("ShaderMaterial_ig66p")
 layout_mode = 0
 offset_right = 1706.0
 offset_bottom = 854.0
@@ -50,6 +94,21 @@ layout_mode = 2
 texture = ExtResource("4_k7ojn")
 stretch_mode = 3
 
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=497503381]
+layout_mode = 2
+theme_override_constants/margin_top = 50
+
+[node name="press any key" type="Label" parent="HBoxContainer/VBoxContainer/MarginContainer" unique_id=208905739]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 60
+text = "Press any key"
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1949940817]
 position = Vector2(853, 427)
 zoom = Vector2(0.6, 0.6)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1180824306]
+libraries/ = SubResource("AnimationLibrary_ig66p")
+autoplay = &"flicker"
