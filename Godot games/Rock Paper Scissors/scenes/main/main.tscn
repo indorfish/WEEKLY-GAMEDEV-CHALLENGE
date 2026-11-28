@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cyee1hfbd04tt" path="res://Rock Paper Scissors/scenes/main/main.gd" id="1_i0lhd"]
 [ext_resource type="Texture2D" uid="uid://b2njm1ybged3b" path="res://Rock Paper Scissors/sprites/fist.svg" id="1_x6010"]
-[ext_resource type="Script" uid="uid://de76j6tovgryg" path="res://Rock Paper Scissors/scenes/main/player_1.gd" id="2_s8q2y"]
+[ext_resource type="Script" uid="uid://de76j6tovgryg" path="res://Rock Paper Scissors/scenes/main/player.gd" id="2_s8q2y"]
 [ext_resource type="Texture2D" uid="uid://cuj7sxw6hmjhi" path="res://Rock Paper Scissors/sprites/stars_fx2.svg" id="3_obiwx"]
 [ext_resource type="Texture2D" uid="uid://6jw5cj2orpyi" path="res://Rock Paper Scissors/sprites/rock.svg" id="3_y170k"]
 [ext_resource type="Texture2D" uid="uid://cdesuylat6nf" path="res://Rock Paper Scissors/sprites/paper.svg" id="4_s8q2y"]
 [ext_resource type="Texture2D" uid="uid://tqadlpvq847a" path="res://Rock Paper Scissors/sprites/stars_fx.svg" id="5_iocf1"]
 [ext_resource type="Texture2D" uid="uid://d0l6prvjg54v0" path="res://Rock Paper Scissors/sprites/scissors.svg" id="5_qvdcv"]
-[ext_resource type="Script" uid="uid://clcw3ecnmv0r2" path="res://Rock Paper Scissors/scenes/main/player_2.gd" id="7_qvdcv"]
+[ext_resource type="Script" uid="uid://l78tf5kqqnox" path="res://Rock Paper Scissors/scenes/main/p1_control_comp.gd" id="8_iocf1"]
+[ext_resource type="Script" uid="uid://cxyhm0gu4fr1u" path="res://Rock Paper Scissors/scenes/main/p_2_control_comp.gd" id="10_iocf1"]
 
 [sub_resource type="Animation" id="Animation_x6010"]
 length = 0.001
@@ -35,6 +36,54 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UI/MarginContainer/Label:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["5"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("UI/MarginContainer/Label:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("player 1:paused")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("player 2:paused")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_i0lhd"]
@@ -65,10 +114,63 @@ tracks/1/keys = {
 "values": [0.0, 0.15951645, -0.36600333, 0.0, 0.15951645, -0.36600333, 0.0, 0.15951645, -0.36600333]
 }
 
+[sub_resource type="Animation" id="Animation_i0h20"]
+resource_name = "start_countdown"
+length = 5.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI/MarginContainer/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3.0000002, 4, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["5", "4", "3", "2", "1", " START"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/MarginContainer/Label:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("player 1:paused")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("player 2:paused")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jjthw"]
 _data = {
 &"RESET": SubResource("Animation_x6010"),
-&"shake": SubResource("Animation_i0lhd")
+&"shake": SubResource("Animation_i0lhd"),
+&"start_countdown": SubResource("Animation_i0h20")
 }
 
 [sub_resource type="Animation" id="Animation_iocf1"]
@@ -198,8 +300,27 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.13430002, 0.79, 0.79, 1)
 
-[node name="player 1" type="Node2D" parent="." unique_id=1412617085]
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=631435130]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 10
+
+[node name="Label" type="Label" parent="UI/MarginContainer" unique_id=1347343540]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "5"
+horizontal_alignment = 1
+
+[node name="player 1" type="Node2D" parent="." unique_id=1412617085 node_paths=PackedStringArray("control_comp") groups=["RPC_player"]]
 script = ExtResource("2_s8q2y")
+paused = true
+control_comp = NodePath("p1_control_comp")
 
 [node name="Fist" type="Sprite2D" parent="player 1" unique_id=710009282]
 position = Vector2(-21, 284)
@@ -225,8 +346,14 @@ visible = false
 position = Vector2(249, 283)
 texture = ExtResource("5_iocf1")
 
-[node name="player 2" type="Node2D" parent="." unique_id=1809983922]
-script = ExtResource("7_qvdcv")
+[node name="p1_control_comp" type="Node" parent="player 1" unique_id=760177228 node_paths=PackedStringArray("parent")]
+script = ExtResource("8_iocf1")
+parent = NodePath("..")
+
+[node name="player 2" type="Node2D" parent="." unique_id=1809983922 node_paths=PackedStringArray("control_comp") groups=["RPC_player"]]
+script = ExtResource("2_s8q2y")
+paused = true
+control_comp = NodePath("p2_control_comp")
 
 [node name="Fist" type="Sprite2D" parent="player 2" unique_id=346514482]
 position = Vector2(1047, 302)
@@ -255,8 +382,13 @@ visible = false
 position = Vector2(783, 261)
 texture = ExtResource("3_obiwx")
 
+[node name="p2_control_comp" type="Node" parent="player 2" unique_id=1488350699 node_paths=PackedStringArray("parent")]
+script = ExtResource("10_iocf1")
+parent = NodePath("..")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=563115359]
 libraries/ = SubResource("AnimationLibrary_jjthw")
+autoplay = &"start_countdown"
 
 [node name="flash_fx" type="AnimationPlayer" parent="." unique_id=964507266]
 libraries/ = SubResource("AnimationLibrary_iocf1")

@@ -3,6 +3,8 @@ var implements_visibility = [1,0,0,0]
 enum states {DECIDING, ROCK, PAPER, SCISSORS}
 var current_state = states.DECIDING
 var selected_state = null
+@export var paused = false
+@export var control_comp = Node
 @onready var fist = $Fist
 @onready var rock = $Rock
 @onready var paper = $Paper
@@ -19,14 +21,6 @@ func change_state(new_state):
 	flash_fx.play("poof")
 	
 
-func pick_inputs():
-	if Input.is_action_just_pressed("rock p_1"):
-		selected_state = states.ROCK
-	if Input.is_action_just_pressed("paper_p1"):
-		selected_state = states.PAPER
-	if Input.is_action_just_pressed("scissors_p1"):
-		selected_state = states.SCISSORS
-
 
 func set_implements_visibility():
 	fist.visible = implements_visibility[0]
@@ -36,9 +30,11 @@ func set_implements_visibility():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	set_implements_visibility()
+	if paused:
+		return
 	if current_state == states.DECIDING:
 		implements_visibility = [1,0,0,0]
-		pick_inputs()
+		control_comp.pick_inputs()
 		animator.play("shake")
 	if current_state == states.ROCK:
 		implements_visibility = [0,1,0,0]
