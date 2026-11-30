@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dfl8vdoepuwp6"
+path="res://.godot/imported/paper-rock.wav-e713507d4baf0624bd16c1397904db58.sample"
+
+[deps]
+
+source_file="res://Rock Paper Scissors/sfx/paper-rock.wav"
+dest_files=["res://.godot/imported/paper-rock.wav-e713507d4baf0624bd16c1397904db58.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

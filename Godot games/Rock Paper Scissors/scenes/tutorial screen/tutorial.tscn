@@ -25,6 +25,28 @@ frame_0/duration = 0.2
 frame_1/texture = ExtResource("5_ga7xw")
 frame_1/duration = 1.0
 
+[sub_resource type="Animation" id="Animation_koawm"]
+resource_name = "next_scene"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"next_scene"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ga7xw"]
+_data = {
+&"next_scene": SubResource("Animation_koawm")
+}
+
 [node name="tutorial" type="Control" unique_id=384245910]
 layout_mode = 3
 anchors_preset = 15
@@ -108,7 +130,5 @@ texture = SubResource("AnimatedTexture_0i58x")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Timer" type="Timer" parent="." unique_id=805067648]
-one_shot = true
-
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1799759288]
+libraries/ = SubResource("AnimationLibrary_ga7xw")

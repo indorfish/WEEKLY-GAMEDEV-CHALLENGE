@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dh60rk028gtbu"
+path="res://.godot/imported/scissors-scissors.wav-5dd72bd008c848aaa5a3df1d40ce3f4c.sample"
+
+[deps]
+
+source_file="res://Rock Paper Scissors/sfx/scissors-scissors.wav"
+dest_files=["res://.godot/imported/scissors-scissors.wav-5dd72bd008c848aaa5a3df1d40ce3f4c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

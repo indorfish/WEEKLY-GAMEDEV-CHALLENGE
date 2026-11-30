@@ -10,6 +10,13 @@
 [ext_resource type="Texture2D" uid="uid://d0l6prvjg54v0" path="res://Rock Paper Scissors/sprites/scissors.svg" id="5_qvdcv"]
 [ext_resource type="Script" uid="uid://l78tf5kqqnox" path="res://Rock Paper Scissors/scenes/main/p1_control_comp.gd" id="8_iocf1"]
 [ext_resource type="Script" uid="uid://cxyhm0gu4fr1u" path="res://Rock Paper Scissors/scenes/main/p_2_control_comp.gd" id="10_iocf1"]
+[ext_resource type="Script" uid="uid://cb48rimucb3c1" path="res://Rock Paper Scissors/scenes/main/sound_controller.gd" id="11_i0h20"]
+[ext_resource type="AudioStream" uid="uid://c7r0nhp7ad83c" path="res://Rock Paper Scissors/sfx/rock-rock.wav" id="12_2bhj4"]
+[ext_resource type="AudioStream" uid="uid://dfl8vdoepuwp6" path="res://Rock Paper Scissors/sfx/paper-rock.wav" id="12_bn370"]
+[ext_resource type="AudioStream" uid="uid://dneobwprhpk12" path="res://Rock Paper Scissors/sfx/rock-scissors.wav" id="13_qcsoi"]
+[ext_resource type="AudioStream" uid="uid://dhn3aqhm1jp2h" path="res://Rock Paper Scissors/sfx/scissors-paper.wav" id="14_sbf03"]
+[ext_resource type="AudioStream" uid="uid://dh60rk028gtbu" path="res://Rock Paper Scissors/sfx/scissors-scissors.wav" id="15_pqt7h"]
+[ext_resource type="AudioStream" uid="uid://qalm1iu6xwqn" path="res://Rock Paper Scissors/sfx/paper-paperwav.wav" id="17_qcsoi"]
 
 [sub_resource type="Animation" id="Animation_x6010"]
 length = 0.001
@@ -317,9 +324,10 @@ theme_override_font_sizes/font_size = 70
 text = "5"
 horizontal_alignment = 1
 
-[node name="player 1" type="Node2D" parent="." unique_id=1412617085 node_paths=PackedStringArray("control_comp") groups=["RPC_player"]]
+[node name="player 1" type="Node2D" parent="." unique_id=1412617085 node_paths=PackedStringArray("main_node", "control_comp") groups=["RPC_player"]]
 script = ExtResource("2_s8q2y")
 paused = true
+main_node = NodePath("..")
 control_comp = NodePath("p1_control_comp")
 
 [node name="Fist" type="Sprite2D" parent="player 1" unique_id=710009282]
@@ -346,13 +354,15 @@ visible = false
 position = Vector2(249, 283)
 texture = ExtResource("5_iocf1")
 
-[node name="p1_control_comp" type="Node" parent="player 1" unique_id=760177228 node_paths=PackedStringArray("parent")]
+[node name="p1_control_comp" type="Node" parent="player 1" unique_id=760177228 node_paths=PackedStringArray("parent", "main_node")]
 script = ExtResource("8_iocf1")
 parent = NodePath("..")
+main_node = NodePath("../..")
 
-[node name="player 2" type="Node2D" parent="." unique_id=1809983922 node_paths=PackedStringArray("control_comp") groups=["RPC_player"]]
+[node name="player 2" type="Node2D" parent="." unique_id=1809983922 node_paths=PackedStringArray("main_node", "control_comp") groups=["RPC_player"]]
 script = ExtResource("2_s8q2y")
 paused = true
+main_node = NodePath("..")
 control_comp = NodePath("p2_control_comp")
 
 [node name="Fist" type="Sprite2D" parent="player 2" unique_id=346514482]
@@ -382,9 +392,31 @@ visible = false
 position = Vector2(783, 261)
 texture = ExtResource("3_obiwx")
 
-[node name="p2_control_comp" type="Node" parent="player 2" unique_id=1488350699 node_paths=PackedStringArray("parent")]
+[node name="p2_control_comp" type="Node" parent="player 2" unique_id=1488350699 node_paths=PackedStringArray("parent", "main_node")]
 script = ExtResource("10_iocf1")
 parent = NodePath("..")
+main_node = NodePath("../..")
+
+[node name="sound controller" type="Node" parent="." unique_id=1745223391]
+script = ExtResource("11_i0h20")
+
+[node name="PaperRock" type="AudioStreamPlayer" parent="sound controller" unique_id=2038538737]
+stream = ExtResource("12_bn370")
+
+[node name="RockScissors" type="AudioStreamPlayer" parent="sound controller" unique_id=1127121061]
+stream = ExtResource("13_qcsoi")
+
+[node name="ScissorsPaper" type="AudioStreamPlayer" parent="sound controller" unique_id=169756873]
+stream = ExtResource("14_sbf03")
+
+[node name="ScissorsScissors" type="AudioStreamPlayer" parent="sound controller" unique_id=569193611]
+stream = ExtResource("15_pqt7h")
+
+[node name="RockRock" type="AudioStreamPlayer" parent="sound controller" unique_id=1256602906]
+stream = ExtResource("12_2bhj4")
+
+[node name="PaperPaperwav" type="AudioStreamPlayer" parent="sound controller" unique_id=1489346737]
+stream = ExtResource("17_qcsoi")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=563115359]
 libraries/ = SubResource("AnimationLibrary_jjthw")
@@ -393,5 +425,6 @@ autoplay = &"start_countdown"
 [node name="flash_fx" type="AnimationPlayer" parent="." unique_id=964507266]
 libraries/ = SubResource("AnimationLibrary_iocf1")
 
+[connection signal="made_choice" from="player 1" to="." method="_on_player_1_made_choice"]
 [connection signal="animation_finished" from="AnimationPlayer" to="player 1" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="AnimationPlayer" to="player 2" method="_on_animation_player_animation_finished"]
