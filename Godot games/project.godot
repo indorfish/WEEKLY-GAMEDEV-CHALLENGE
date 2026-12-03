@@ -32,6 +32,7 @@ config/icon="res://pong/icon.svg"
 [autoload]
 
 Globals="*uid://d2stq61ohqi7"
+RpcGlobals="*uid://b6m2om2eopagp"
 
 [display]
 
@@ -42,7 +43,7 @@ window/stretch/mode="canvas_items"
 [editor]
 
 movie_writer/video_quality=1.0
-movie_writer/movie_file="C:/Users/HP/Documents/game projects/WEEKLY-GAMEDEV-CHALLENGE/Pong/Whack a Mole/footage/Recording.avi"
+movie_writer/movie_file="C:/Users/HP/Documents/game projects/WEEKLY-GAMEDEV-CHALLENGE/Godot games/Rock Paper Scissors/footage/Recording.avi"
 
 [editor_plugins]
 

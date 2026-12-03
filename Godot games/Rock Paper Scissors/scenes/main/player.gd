@@ -41,18 +41,18 @@ func _process(delta: float) -> void:
 		
 	if current_state == states.ROCK:
 		implements_visibility = [0,1,0,0]
-		if Input.is_action_just_pressed("next_round"):
+		if Input.is_action_just_pressed("next_round") and main_node.players_can_play_new_rounds:
 			change_state(states.DECIDING)
 			
 	if current_state == states.PAPER:
 		implements_visibility = [0,0,1,0]
-		if Input.is_action_just_pressed("next_round"):
+		if Input.is_action_just_pressed("next_round") and main_node.players_can_play_new_rounds:
 			change_state(states.DECIDING)
 			
 	if current_state == states.SCISSORS:
 		implements_visibility = [0,0,0,1]
 		
-		if Input.is_action_just_pressed("next_round"):
+		if Input.is_action_just_pressed("next_round") and main_node.players_can_play_new_rounds:
 			change_state(states.DECIDING)
 		
 	

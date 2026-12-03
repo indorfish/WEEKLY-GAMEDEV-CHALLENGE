@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://j5qety5xh3yt"]
+
+[ext_resource type="Script" uid="uid://f8we2nod7au7" path="res://Rock Paper Scissors/scenes/x_wins/x_wins.gd" id="1_or7h0"]
+
+[sub_resource type="Animation" id="Animation_hr31p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:skew")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.569051]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_or7h0"]
+resource_name = "unravel"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:skew")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.569051, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hr31p"]
+_data = {
+&"RESET": SubResource("Animation_hr31p"),
+&"unravel": SubResource("Animation_or7h0")
+}
+
+[node name="x_wins" type="Control" unique_id=384245910]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_or7h0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1964479059]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.13430002, 0.79, 0.79, 1)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1509162391]
+position = Vector2(518, 254)
+skew = 1.569051
+
+[node name="win_text" type="Label" parent="Node2D" unique_id=167174022]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -263.0
+offset_top = -46.0
+offset_right = 251.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(263, 46)
+theme_override_font_sizes/font_size = 70
+text = "PLAYER X WINS"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=112034526]
+libraries/ = SubResource("AnimationLibrary_hr31p")
+autoplay = &"unravel"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1914160875]
+position = Vector2(512, 256)
+
+[node name="delay_timer" type="Timer" parent="." unique_id=1681744152]
+wait_time = 2.0
+
+[node name="Label" type="Label" parent="." unique_id=1594063670]
+visible = false
+layout_mode = 0
+offset_left = 428.0
+offset_top = 371.0
+offset_right = 599.0
+offset_bottom = 407.0
+theme_override_font_sizes/font_size = 26
+text = "Press any key"
+horizontal_alignment = 1
+
+[connection signal="timeout" from="delay_timer" to="." method="_on_delay_timer_timeout"]

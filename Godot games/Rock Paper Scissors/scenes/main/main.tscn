@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cyee1hfbd04tt" path="res://Rock Paper Scissors/scenes/main/main.gd" id="1_i0lhd"]
 [ext_resource type="Texture2D" uid="uid://b2njm1ybged3b" path="res://Rock Paper Scissors/sprites/fist.svg" id="1_x6010"]
 [ext_resource type="Script" uid="uid://de76j6tovgryg" path="res://Rock Paper Scissors/scenes/main/player.gd" id="2_s8q2y"]
+[ext_resource type="Script" uid="uid://ce4a7aoiopb7p" path="res://Rock Paper Scissors/scenes/main/ui.gd" id="2_sbf03"]
 [ext_resource type="Texture2D" uid="uid://cuj7sxw6hmjhi" path="res://Rock Paper Scissors/sprites/stars_fx2.svg" id="3_obiwx"]
 [ext_resource type="Texture2D" uid="uid://6jw5cj2orpyi" path="res://Rock Paper Scissors/sprites/rock.svg" id="3_y170k"]
 [ext_resource type="Texture2D" uid="uid://cdesuylat6nf" path="res://Rock Paper Scissors/sprites/paper.svg" id="4_s8q2y"]
@@ -292,11 +293,13 @@ _data = {
 [node name="main" type="Node2D" unique_id=1123648047]
 script = ExtResource("1_i0lhd")
 
-[node name="UI" type="Control" parent="." unique_id=776306926]
+[node name="UI" type="Control" parent="." unique_id=776306926 node_paths=PackedStringArray("main_scene")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1024.0
 offset_bottom = 512.0
+script = ExtResource("2_sbf03")
+main_scene = NodePath("..")
 
 [node name="ColorRect" type="ColorRect" parent="UI" unique_id=2056200182]
 layout_mode = 1
@@ -323,6 +326,36 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 70
 text = "5"
 horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="UI" unique_id=3235315]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 10
+
+[node name="player_1_score_text" type="Label" parent="UI/MarginContainer2" unique_id=751755201]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.27450982, 0.5921569, 0.29803923, 1)
+theme_override_font_sizes/font_size = 70
+text = "0"
+
+[node name="MarginContainer3" type="MarginContainer" parent="UI" unique_id=2024815651]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_bottom = 106.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 80
+
+[node name="player_2_score_text" type="Label" parent="UI/MarginContainer3" unique_id=2036412339]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92435, 0.95, 0.43699998, 1)
+theme_override_font_sizes/font_size = 70
+text = "0"
 
 [node name="player 1" type="Node2D" parent="." unique_id=1412617085 node_paths=PackedStringArray("main_node", "control_comp") groups=["RPC_player"]]
 script = ExtResource("2_s8q2y")
@@ -425,6 +458,10 @@ autoplay = &"start_countdown"
 [node name="flash_fx" type="AnimationPlayer" parent="." unique_id=964507266]
 libraries/ = SubResource("AnimationLibrary_iocf1")
 
+[node name="delay_timer" type="Timer" parent="." unique_id=1735203929]
+
+[connection signal="update_score" from="." to="UI" method="_on_main_update_score"]
 [connection signal="made_choice" from="player 1" to="." method="_on_player_1_made_choice"]
 [connection signal="animation_finished" from="AnimationPlayer" to="player 1" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="AnimationPlayer" to="player 2" method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="delay_timer" to="." method="_on_delay_timer_timeout"]

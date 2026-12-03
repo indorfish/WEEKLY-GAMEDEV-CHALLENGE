@@ -109,6 +109,16 @@ svg_string = "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im
 original_size = Vector2(435, 305)
 target_property = "texture"
 
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=316427254]
+layout_mode = 2
+theme_override_constants/margin_top = 27
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/MarginContainer2" unique_id=1897199979]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "     First to reach 10 wins!"
+
 [node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=429849372]
 layout_mode = 2
 
