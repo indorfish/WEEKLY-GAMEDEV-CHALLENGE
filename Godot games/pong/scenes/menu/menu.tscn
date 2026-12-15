@@ -28,3 +28,5 @@ position = Vector2(-40, 64)
 texture = ExtResource("5_qo0fc")
 script = ExtResource("3_3y2rt")
 metadata/_custom_type_script = "uid://c5mwef330lvim"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1324176908]

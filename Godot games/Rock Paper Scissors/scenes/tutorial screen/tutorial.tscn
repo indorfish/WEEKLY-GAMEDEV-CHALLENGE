@@ -117,7 +117,7 @@ theme_override_constants/margin_top = 27
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 40
-text = "     First to reach 10 wins!"
+text = "     First to reach 3 wins!"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=429849372]
 layout_mode = 2

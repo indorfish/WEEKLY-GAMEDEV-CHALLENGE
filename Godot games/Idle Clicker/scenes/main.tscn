@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://daikj4wsxdpkk"]
+
+[ext_resource type="Script" uid="uid://ddornmupdycjm" path="res://Idle Clicker/scenes/main.gd" id="1_mce13"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1r8k"]
+bg_color = Color(0.81, 0.81, 0.81, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.57, 0.57, 0.57, 1)
+
+[node name="main" type="Node2D" unique_id=41959607]
+script = ExtResource("1_mce13")
+
+[node name="UI" type="Control" parent="." unique_id=1228381974]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1024.0
+offset_bottom = 512.0
+
+[node name="ClickMe" type="Button" parent="UI" unique_id=2027340509]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -202.0
+offset_right = 171.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "CLICK ME"
+
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=149405392]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_right = 215.0
+offset_bottom = 183.0
+grow_horizontal = 2
+
+[node name="Panel" type="Panel" parent="UI/MarginContainer" unique_id=1460202356]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n1r8k")
+
+[node name="Clicks" type="Label" parent="UI/MarginContainer/Panel" unique_id=499634082]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.14, 0.14, 0.14, 1)
+theme_override_font_sizes/font_size = 100
+text = "0"
+
+[connection signal="pressed" from="UI/ClickMe" to="." method="_on_click_me_pressed"]

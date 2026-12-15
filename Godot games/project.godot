@@ -43,7 +43,7 @@ window/stretch/mode="canvas_items"
 [editor]
 
 movie_writer/video_quality=1.0
-movie_writer/movie_file="C:/Users/HP/Documents/game projects/WEEKLY-GAMEDEV-CHALLENGE/Godot games/Rock Paper Scissors/footage/Recording.avi"
+movie_writer/movie_file="C:/Users/HP/Documents/game projects/WEEKLY-GAMEDEV-CHALLENGE/Godot games/Idle Clicker/footage/Idle Clicker_tets_2.avi"
 
 [editor_plugins]
 
