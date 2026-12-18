@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cod132kkurfck"]
+
+[ext_resource type="Texture2D" uid="uid://bcg22v786qhil" path="res://Idle Clicker/scenes/boosters/test booster/Slime.png" id="1_16mbk"]
+
+[node name="TestBooster" type="Node2D" unique_id=2049843580]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=113030347]
+texture = ExtResource("1_16mbk")

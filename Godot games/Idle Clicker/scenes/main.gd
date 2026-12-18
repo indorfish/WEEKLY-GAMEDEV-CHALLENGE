@@ -1,16 +1,21 @@
 extends Node2D
-@onready var clicks = $UI/MarginContainer/Panel/Clicks
-var counts = 0
+@onready var pies_made = $Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2/PiesMade/PiesMadeLabel
+@onready var time_left = $Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/TimeLeft/TimeLeftLabel
+var pies = 0
+@export var selected_booster = ""
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
+func count_time():
+	var seconds = 0
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	pies_made.set_text(str(pies," /100000"))
 
 
-func _on_click_me_pressed() -> void:
-	counts += 1
-	clicks.set_text(str(counts))
+func _on_pie_pressed() -> void:
+	pies += 1

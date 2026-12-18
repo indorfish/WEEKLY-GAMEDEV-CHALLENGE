@@ -1,54 +1,191 @@
-[gd_scene format=3 uid="uid://daikj4wsxdpkk"]
+[gd_scene format=3 uid="uid://d2us1vs0p1xw"]
 
-[ext_resource type="Script" uid="uid://ddornmupdycjm" path="res://Idle Clicker/scenes/main.gd" id="1_mce13"]
+[ext_resource type="Script" uid="uid://ddornmupdycjm" path="res://Idle Clicker/scenes/main.gd" id="1_m7ukx"]
+[ext_resource type="Script" uid="uid://ddo4hhgov7cdk" path="res://Idle Clicker/scenes/booster_list_item.gd" id="2_k0rg8"]
+[ext_resource type="Texture2D" uid="uid://bcg22v786qhil" path="res://Idle Clicker/scenes/boosters/test booster/Slime.png" id="2_lr8lk"]
+[ext_resource type="Script" uid="uid://dm1vvqiyabeli" path="res://Idle Clicker/scenes/booster_spawner.gd" id="2_m7ukx"]
+[ext_resource type="Script" uid="uid://bhuoro81bilam" path="res://Idle Clicker/scenes/selected_booster.gd" id="4_5478e"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1r8k"]
-bg_color = Color(0.81, 0.81, 0.81, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lr8lk"]
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color(0.57, 0.57, 0.57, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
-[node name="main" type="Node2D" unique_id=41959607]
-script = ExtResource("1_mce13")
+[sub_resource type="LabelSettings" id="LabelSettings_lr8lk"]
+font_color = Color(1, 0.57, 0.57, 1)
 
-[node name="UI" type="Control" parent="." unique_id=1228381974]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0rg8"]
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5478e"]
+bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7ukx"]
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mce13"]
+bg_color = Color(0.35, 0.35, 0.35, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.22, 0.22, 0.22, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="main" type="Node2D" unique_id=239226263]
+script = ExtResource("1_m7ukx")
+
+[node name="Control" type="Control" parent="." unique_id=2060581930]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1024.0
 offset_bottom = 512.0
 
-[node name="ClickMe" type="Button" parent="UI" unique_id=2027340509]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=33965972]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -168.0
-offset_top = -202.0
-offset_right = 171.0
 grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 50
-text = "CLICK ME"
+grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=149405392]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=1516375514]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Control/HBoxContainer/VBoxContainer" unique_id=1039701099]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_lr8lk")
+
+[node name="TabContainer" type="TabContainer" parent="Control/HBoxContainer/VBoxContainer/Panel" unique_id=1634446251]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 512.0
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="inventory" type="Panel" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer" unique_id=1390498319]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_lr8lk")
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory" unique_id=1716692925]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoosterListItem" type="Button" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer" unique_id=211222027]
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+script = ExtResource("2_k0rg8")
+
+[node name="BoosterContainer" type="HBoxContainer" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem" unique_id=1531410745]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -30.0
+offset_right = 95.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoosterIcon" type="TextureRect" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem/BoosterContainer" unique_id=1034756022]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+texture = ExtResource("2_lr8lk")
+expand_mode = 3
+
+[node name="BoosterStats" type="VBoxContainer" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem/BoosterContainer" unique_id=1770115536]
+layout_mode = 2
+
+[node name="BoosterName" type="Label" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem/BoosterContainer/BoosterStats" unique_id=1042910556]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "TEST BOOSTER"
+
+[node name="Speed" type="Label" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem/BoosterContainer/BoosterStats" unique_id=1159927049]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "SPEED: 2"
+label_settings = SubResource("LabelSettings_lr8lk")
+
+[node name="inv 2" type="Panel" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer" unique_id=210920266]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0rg8")
+metadata/_tab_index = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=1583258044]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/HBoxContainer/VBoxContainer2" unique_id=174585814]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Control/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1526378488]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SelectedBooster" type="Panel" parent="Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer3" unique_id=674504288 node_paths=PackedStringArray("main_node")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5478e")
+script = ExtResource("4_5478e")
+main_node = NodePath("../../../../../..")
+
+[node name="SelectedBoosterLabel" type="Label" parent="Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer3/SelectedBooster" unique_id=2086842174]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -210.0
-offset_right = 215.0
-offset_bottom = 183.0
+offset_left = -73.5
+offset_right = 73.5
+offset_bottom = 28.0
 grow_horizontal = 2
+theme_override_colors/font_color = Color(0.19, 0.19, 0.19, 1)
+theme_override_font_sizes/font_size = 20
+text = "SELECTED ITEM"
 
-[node name="Panel" type="Panel" parent="UI/MarginContainer" unique_id=1460202356]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_n1r8k")
-
-[node name="Clicks" type="Label" parent="UI/MarginContainer/Panel" unique_id=499634082]
+[node name="SelectedBoosterName" type="Label" parent="Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer3/SelectedBooster" unique_id=801359706]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -61,8 +198,200 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.14, 0.14, 0.14, 1)
-theme_override_font_sizes/font_size = 100
-text = "0"
+theme_override_font_sizes/font_size = 20
+text = "NAME"
 
-[connection signal="pressed" from="UI/ClickMe" to="." method="_on_click_me_pressed"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1851442770]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TimeLeft" type="Panel" parent="Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1783917717]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_m7ukx")
+
+[node name="TimeLeftLabel" type="Label" parent="Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/TimeLeft" unique_id=1049712019]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "1:00:00"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1232900346]
+layout_mode = 2
+
+[node name="PiesMade" type="Panel" parent="Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=1318148417]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_mce13")
+
+[node name="PiesMadeLabel" type="Label" parent="Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2/PiesMade" unique_id=1075220722]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "0/999999"
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/HBoxContainer/VBoxContainer2" unique_id=1009224243]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="boosters" type="GridContainer" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer" unique_id=843034654]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 6
+
+[node name="slot" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=832436153]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot" unique_id=2038321440 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="slot2" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=282896466]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot2" unique_id=1550156167 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="slot3" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=1688269443]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot3" unique_id=1681549537 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="slot4" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=1463309477]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot4" unique_id=1322125084 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="slot5" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=355570083]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot5" unique_id=1363373836 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="slot6" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=1356834997]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot6" unique_id=1927987646 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="slot7" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=331104272]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot7" unique_id=694112209 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="slot8" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=298184286]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot8" unique_id=261404843 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="slot9" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=486637031]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot9" unique_id=1842048560 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="slot10" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=1790126853]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot10" unique_id=1362880546 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="slot11" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=302074182]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot11" unique_id=1843287367 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="slot12" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=1721538338]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot12" unique_id=2134595028 node_paths=PackedStringArray("parent_node", "main_node")]
+script = ExtResource("2_m7ukx")
+parent_node = NodePath("..")
+main_node = NodePath("../../../../../../..")
+
+[node name="Pie" type="Button" parent="Control/HBoxContainer/VBoxContainer2" unique_id=1758477333]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 40
+text = "PIE"
+
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem" to="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem" method="_on_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot2" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot2/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot3" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot3/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot4" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot4/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot5" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot5/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot6" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot6/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot7" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot7/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot8" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot8/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot9" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot9/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot10" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot10/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot11" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot11/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot12" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot12/BoosterSpawner" method="_on_slot_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/Pie" to="." method="_on_pie_pressed"]
