@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://daikj4wsxdpkk"]
 
-[ext_resource type="Script" uid="uid://ddornmupdycjm" path="res://Idle Clicker/scenes/main.gd" id="1_3fsbm"]
+[ext_resource type="Script" uid="uid://ddornmupdycjm" path="res://Idle Clicker/scenes/main/main.gd" id="1_3fsbm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1r8k"]
 bg_color = Color(0.81, 0.81, 0.81, 1)

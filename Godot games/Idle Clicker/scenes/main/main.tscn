@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://d2us1vs0p1xw"]
 
-[ext_resource type="Script" uid="uid://ddornmupdycjm" path="res://Idle Clicker/scenes/main.gd" id="1_m7ukx"]
-[ext_resource type="Script" uid="uid://ddo4hhgov7cdk" path="res://Idle Clicker/scenes/booster_list_item.gd" id="2_k0rg8"]
+[ext_resource type="Script" uid="uid://ddornmupdycjm" path="res://Idle Clicker/scenes/main/main.gd" id="1_m7ukx"]
+[ext_resource type="Script" uid="uid://ddo4hhgov7cdk" path="res://Idle Clicker/scenes/main/booster_list_item.gd" id="2_k0rg8"]
 [ext_resource type="Texture2D" uid="uid://bcg22v786qhil" path="res://Idle Clicker/scenes/boosters/test booster/Slime.png" id="2_lr8lk"]
-[ext_resource type="Script" uid="uid://dm1vvqiyabeli" path="res://Idle Clicker/scenes/booster_spawner.gd" id="2_m7ukx"]
-[ext_resource type="Script" uid="uid://bhuoro81bilam" path="res://Idle Clicker/scenes/selected_booster.gd" id="4_5478e"]
+[ext_resource type="Script" uid="uid://dm1vvqiyabeli" path="res://Idle Clicker/scenes/main/booster_spawner.gd" id="2_m7ukx"]
+[ext_resource type="Script" uid="uid://bhuoro81bilam" path="res://Idle Clicker/scenes/main/selected_booster.gd" id="4_5478e"]
+[ext_resource type="Script" uid="uid://d4gbpbuiig63d" path="res://Idle Clicker/scenes/main/message.gd" id="6_gpjn4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lr8lk"]
 border_width_left = 5
@@ -17,7 +18,12 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="LabelSettings" id="LabelSettings_lr8lk"]
+font_size = 11
 font_color = Color(1, 0.57, 0.57, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0elg3"]
+font_size = 11
+font_color = Color(0.96800005, 1, 0.36, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0rg8"]
 border_width_left = 5
@@ -54,6 +60,21 @@ corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0elg3"]
+bg_color = Color(0.16, 0.16, 0.16, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_gpjn4"]
+font_size = 25
+font_color = Color(0.74, 0.74, 0.74, 1)
 
 [node name="main" type="Node2D" unique_id=239226263]
 script = ExtResource("1_m7ukx")
@@ -110,6 +131,8 @@ grow_vertical = 2
 custom_minimum_size = Vector2(0, 65)
 layout_mode = 2
 script = ExtResource("2_k0rg8")
+cost = 11
+speed = 1
 
 [node name="BoosterContainer" type="HBoxContainer" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem" unique_id=1531410745]
 custom_minimum_size = Vector2(0, 60)
@@ -146,6 +169,13 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 15
 text = "SPEED: 2"
 label_settings = SubResource("LabelSettings_lr8lk")
+
+[node name="cost" type="Label" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem/BoosterContainer/BoosterStats" unique_id=878529442]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "COST: 3"
+label_settings = SubResource("LabelSettings_0elg3")
 
 [node name="inv 2" type="Panel" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer" unique_id=210920266]
 visible = false
@@ -269,109 +299,121 @@ columns = 6
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot" unique_id=2038321440 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot" unique_id=2038321440 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="slot2" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=282896466]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot2" unique_id=1550156167 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot2" unique_id=1550156167 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="slot3" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=1688269443]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot3" unique_id=1681549537 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot3" unique_id=1681549537 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="slot4" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=1463309477]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot4" unique_id=1322125084 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot4" unique_id=1322125084 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="slot5" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=355570083]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot5" unique_id=1363373836 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot5" unique_id=1363373836 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="slot6" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=1356834997]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot6" unique_id=1927987646 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot6" unique_id=1927987646 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="slot7" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=331104272]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot7" unique_id=694112209 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot7" unique_id=694112209 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="slot8" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=298184286]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot8" unique_id=261404843 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot8" unique_id=261404843 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="slot9" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=486637031]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot9" unique_id=1842048560 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot9" unique_id=1842048560 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="slot10" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=1790126853]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot10" unique_id=1362880546 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot10" unique_id=1362880546 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="slot11" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=302074182]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot11" unique_id=1843287367 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot11" unique_id=1843287367 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="slot12" type="Button" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters" unique_id=1721538338]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot12" unique_id=2134595028 node_paths=PackedStringArray("parent_node", "main_node")]
+[node name="BoosterSpawner" type="Node" parent="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot12" unique_id=2134595028 node_paths=PackedStringArray("parent_node", "main_node", "message_node")]
 script = ExtResource("2_m7ukx")
 parent_node = NodePath("..")
 main_node = NodePath("../../../../../../..")
+message_node = NodePath("../../../../../../Control")
 
 [node name="Pie" type="Button" parent="Control/HBoxContainer/VBoxContainer2" unique_id=1758477333]
 custom_minimum_size = Vector2(200, 100)
@@ -380,6 +422,85 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 40
 text = "PIE"
+
+[node name="Control" type="Control" parent="Control" unique_id=1627836942]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_gpjn4")
+
+[node name="ColorRect" type="ColorRect" parent="Control/Control" unique_id=1548639863]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.15, 0.15, 0.85882354)
+
+[node name="Message" type="Panel" parent="Control/Control" unique_id=1375129146]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.25
+offset_top = -126.75
+offset_right = 208.25
+offset_bottom = 126.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0elg3")
+
+[node name="TitleLabel" type="Label" parent="Control/Control/Message" unique_id=1796584926]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.0
+offset_right = 68.0
+offset_bottom = 55.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "Title"
+horizontal_alignment = 1
+
+[node name="BodyLabel" type="Label" parent="Control/Control/Message" unique_id=595437152]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.25
+offset_top = -165.75
+offset_right = -5.25
+offset_bottom = -4.75
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, Blah, "
+label_settings = SubResource("LabelSettings_gpjn4")
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="Control/Control/Message" unique_id=441044697]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -44.25
+offset_top = 4.75
+offset_right = -4.0
+offset_bottom = 46.75
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 30
+text = "X"
 
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem" to="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem" method="_on_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot/BoosterSpawner" method="_on_slot_pressed"]
@@ -395,3 +516,4 @@ text = "PIE"
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot11" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot11/BoosterSpawner" method="_on_slot_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot12" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot12/BoosterSpawner" method="_on_slot_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/Pie" to="." method="_on_pie_pressed"]
+[connection signal="pressed" from="Control/Control/Message/CloseButton" to="Control/Control" method="_on_close_button_pressed"]
