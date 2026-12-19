@@ -1,6 +1,7 @@
 extends Node2D
 @onready var pies_made = $Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2/PiesMade/PiesMadeLabel
 @onready var time_left = $Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/TimeLeft/TimeLeftLabel
+@onready var timer_node = $MiscNodes/Timer
 var pies = 0
 @export var selected_booster = ""
 
@@ -14,8 +15,12 @@ func count_time():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pies_made.set_text(str(pies," /100000"))
+	pass
 
 
 func _on_pie_pressed() -> void:
 	pies += 1
+
+
+func _on_timer_timeout() -> void:
+	pies_made.set_text(str(pies," /100000"))#update pie count
