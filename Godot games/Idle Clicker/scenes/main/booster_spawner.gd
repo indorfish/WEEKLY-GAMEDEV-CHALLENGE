@@ -2,6 +2,7 @@ extends Node
 @export var parent_node: Node
 @export var main_node: Node
 var boost_1 = load("res://Idle Clicker/scenes/boosters/test booster/test_booster.tscn")
+var micro_oven = load("res://Idle Clicker/scenes/boosters/micro_oven.tscn")
 @export var message_node: Node
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,6 +12,7 @@ func spawn_booster(booster):
 	var booster_scene
 	match booster:#Match the booster names of the main node to the to be spawned the nodes
 		"test_booster" : booster_scene = boost_1
+		"Micro Oven" : booster_scene = micro_oven
 
 	var booster_inst = booster_scene.instantiate()
 	booster_inst.main_node = main_node#give the instanced node access to the main node

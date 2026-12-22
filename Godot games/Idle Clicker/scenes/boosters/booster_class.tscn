@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c34gapvqofv1j"]
+
+[ext_resource type="Script" uid="uid://cuebjj0iwv3vj" path="res://Idle Clicker/scenes/boosters/booster_class.gd" id="1_tjsbx"]
+
+[node name="booster_class" type="Node2D" unique_id=199149568]
+script = ExtResource("1_tjsbx")

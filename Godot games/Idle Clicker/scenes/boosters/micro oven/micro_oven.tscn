@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://buymfdjaxxu28"]
+
+[ext_resource type="Script" uid="uid://cuebjj0iwv3vj" path="res://Idle Clicker/scenes/boosters/booster_class.gd" id="1_25q15"]
+[ext_resource type="Texture2D" uid="uid://drxhi3q4jabl3" path="res://Idle Clicker/scenes/boosters/test booster/oven.png" id="2_kmlfk"]
+
+[node name="MicroOven" type="Node2D" unique_id=2070702144]
+script = ExtResource("1_25q15")
+metadata/_custom_type_script = "uid://cuebjj0iwv3vj"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1569966966]
+texture = ExtResource("2_kmlfk")

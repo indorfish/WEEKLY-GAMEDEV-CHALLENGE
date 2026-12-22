@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bcg22v786qhil" path="res://Idle Clicker/scenes/boosters/test booster/Slime.png" id="2_lr8lk"]
 [ext_resource type="Script" uid="uid://dm1vvqiyabeli" path="res://Idle Clicker/scenes/main/booster_spawner.gd" id="2_m7ukx"]
 [ext_resource type="Script" uid="uid://bhuoro81bilam" path="res://Idle Clicker/scenes/main/selected_booster.gd" id="4_5478e"]
+[ext_resource type="Texture2D" uid="uid://dxweg61quku4r" path="res://Idle Clicker/scenes/boosters/micro oven/micro_oven.png" id="4_x0kc1"]
 [ext_resource type="Script" uid="uid://d4gbpbuiig63d" path="res://Idle Clicker/scenes/main/message.gd" id="6_gpjn4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lr8lk"]
@@ -78,6 +79,7 @@ font_color = Color(0.74, 0.74, 0.74, 1)
 
 [node name="main" type="Node2D" unique_id=239226263]
 script = ExtResource("1_m7ukx")
+pies = 20
 
 [node name="Control" type="Control" parent="." unique_id=2060581930]
 layout_mode = 3
@@ -167,14 +169,65 @@ text = "TEST BOOSTER"
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 15
-text = "SPEED: 2"
+text = "SPEED: 99"
 label_settings = SubResource("LabelSettings_lr8lk")
 
 [node name="cost" type="Label" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem/BoosterContainer/BoosterStats" unique_id=878529442]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 15
-text = "COST: 3"
+text = "COST: 99"
+label_settings = SubResource("LabelSettings_0elg3")
+
+[node name="BoosterListItem2" type="Button" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer" unique_id=1614149608]
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+script = ExtResource("2_k0rg8")
+its_name = "Micro Oven"
+cost = 15
+speed = 1
+
+[node name="BoosterContainer" type="HBoxContainer" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem2" unique_id=896850240]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -30.0
+offset_right = 95.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoosterIcon" type="TextureRect" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem2/BoosterContainer" unique_id=524350745]
+custom_minimum_size = Vector2(80, 20)
+layout_mode = 2
+texture = ExtResource("4_x0kc1")
+expand_mode = 1
+
+[node name="BoosterStats" type="VBoxContainer" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem2/BoosterContainer" unique_id=1862542452]
+layout_mode = 2
+
+[node name="BoosterName" type="Label" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem2/BoosterContainer/BoosterStats" unique_id=1432044839]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Micro Oven"
+
+[node name="Speed" type="Label" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem2/BoosterContainer/BoosterStats" unique_id=1520117404]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "SPEED: 99"
+label_settings = SubResource("LabelSettings_lr8lk")
+
+[node name="cost" type="Label" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem2/BoosterContainer/BoosterStats" unique_id=1566621495]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "COST: 99"
 label_settings = SubResource("LabelSettings_0elg3")
 
 [node name="inv 2" type="Panel" parent="Control/HBoxContainer/VBoxContainer/Panel/TabContainer" unique_id=210920266]
@@ -677,6 +730,7 @@ wait_time = 0.5
 autostart = true
 
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem" to="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem" method="_on_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem2" to="Control/HBoxContainer/VBoxContainer/Panel/TabContainer/inventory/VBoxContainer/BoosterListItem2" method="_on_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot/BoosterSpawner" method="_on_slot_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot2" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot2/BoosterSpawner" method="_on_slot_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot3" to="Control/HBoxContainer/VBoxContainer2/MarginContainer/boosters/slot3/BoosterSpawner" method="_on_slot_pressed"]

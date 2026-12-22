@@ -2,7 +2,7 @@ extends Node2D
 @onready var pies_made = $Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2/PiesMade/PiesMadeLabel
 @onready var time_left = $Control/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/TimeLeft/TimeLeftLabel
 @onready var timer_node = $MiscNodes/Timer
-var pies = 0
+@export var pies = 0
 @export var selected_booster = ""
 
 # Called when the node enters the scene tree for the first time.

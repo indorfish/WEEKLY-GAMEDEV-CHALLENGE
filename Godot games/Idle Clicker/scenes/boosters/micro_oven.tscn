@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cnaprks0pk1rk"]
+
+[ext_resource type="Script" uid="uid://cuebjj0iwv3vj" path="res://Idle Clicker/scenes/boosters/booster_class.gd" id="1_25q15"]
+[ext_resource type="Texture2D" uid="uid://dxweg61quku4r" path="res://Idle Clicker/scenes/boosters/micro oven/micro_oven.png" id="2_25q15"]
+
+[sub_resource type="Animation" id="Animation_25q15"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MicroOven:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.2, 0.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MicroOven:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kmlfk"]
+resource_name = "cook"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MicroOven:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.2), Vector2(0.2, 0.16837607), Vector2(0.2, 0.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MicroOven:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 3.7000015), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7vojg"]
+_data = {
+&"RESET": SubResource("Animation_25q15"),
+&"cook": SubResource("Animation_kmlfk")
+}
+
+[node name="MicroOven" type="Node2D" unique_id=2070702144]
+script = ExtResource("1_25q15")
+metadata/_custom_type_script = "uid://cuebjj0iwv3vj"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=98680463]
+libraries/ = SubResource("AnimationLibrary_7vojg")
+autoplay = &"cook"
+
+[node name="MicroOven" type="Sprite2D" parent="." unique_id=215271361]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_25q15")
